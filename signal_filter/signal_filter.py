@@ -45,7 +45,7 @@ print(clean[:5]) # print the first 5 values of the clean signal
 # What shape will filtered have?
 # The shape of filtered will be (200,), the same as the input signal raw.
 
-window = 3
+window = 10
 kernel = np.ones(window)/window # moving average kernel
 filtered=np.convolve(raw, kernel, mode='same') # apply the moving average filter to the raw signal
 
@@ -60,7 +60,7 @@ print(filtered.shape) # print the shape of the filtered signal
 
 # Look at the first and last few points of the filtered line. Do they look right? Why not? (Hint: what does the window average at t = 0?)
 # The first and last few points of the filtered line may not look right because the moving average filter uses a window of 10 points.
-# At the edges (t=0 and t=2), there are not enough points to fill the window, leading to edge effects where the average is computed with fewer points, resulting in less accurate filtering at the boundaries.
+# At the edges (t=0 and t=199), there are not enough points to fill the window, leading to edge effects where the average is computed with fewer points, resulting in less accurate filtering at the boundaries.
 
 plt.plot(t, raw, label="raw", alpha=0.5)
 plt.plot(t, filtered, label="filtered")
@@ -68,7 +68,7 @@ plt.plot(t, filtered, label="filtered")
 plt.xlabel("time(s)")
 plt.ylabel("value")
 
-plt.title("Moving average filter (window=3)")
+plt.title("Moving average filter (window=10)")
 
 plt.legend()
 plt.savefig("raw_vs_filtered.png") # save the plot as a PNG file
