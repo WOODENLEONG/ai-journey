@@ -1,7 +1,17 @@
 # 1. return vs print
-# 2. Why print(result) gave NameError: result is local to c_to_f
-# 3. git add / commit / push
+# return: brings the value out of the function, so it can be used later
+#Myownword: returm gives the value back to the caller
+# print: prints the value to the console, but does not bring it out of the function
+#Myownword: print only shows it and gives None
 
+# 2. Why print(result) gave NameError: result is local to c_to_f
+# The variable 'result' is defined inside the function 'c_to_f' and is not accessible outside of it. When you try to print 'result' after calling the function, Python doesn't know what 'result' refers to, hence the NameError.   
+
+# 3. git add / commit / push
+# git add : choose which changes go into the next save (the staging area))
+# git commit : save a sanpshot of the code on your PC, which a message. The message is the name; the snapshot is the content.    
+# git push: upload the commits from your PC to the remote repository (e.g., GitHub). This makes your changes available to others and backs them up online.  
+#Myownword: add=choose, commit=save, push=upload
 # Part 1: Variables
 age = int(input("Age?"))
 print(age+1)
